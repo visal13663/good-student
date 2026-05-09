@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>for good student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* subtle, but text still selectable if needed */
+        }
+
+        body {
+            min-height: 100vh;
+            /* LOVE background with sadness overlay — a heart-wrenching gradient */
+            background: linear-gradient(145deg, #2b0f1a 0%, #4a1e2e 35%, #2e1020 100%);
+            /* deep romantic but dark love tone -> sad breakup mood */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', 'Khmer OS Battambang', 'Noto Sans Khmer', system-ui, -apple-system, 'Moul', 'Moulpali', 'Hanuman', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* shattered heart overlay effect (sad broken love) */
+        body::before {
+            content: "💔";
+            font-size: 180px;
+            position: fixed;
+            bottom: 5%;
+            left: -30px;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(3px);
+            transform: rotate(-15deg);
+            animation: brokenPulse 11s infinite ease-in-out;
+        }
+
+        body::after {
+            content: "🥀";
+            font-size: 140px;
+            position: fixed;
+            top: 10%;
+            right: -20px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(4px);
+            animation: wiltedFloat 14s infinite alternate;
+        }
+
+        /* floating broken hearts and tears container (sad breakup atmosphere) */
+        .sad-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* falling tears + broken hearts */
+        .sad-element {
+            position: absolute;
+            font-size: 24px;
+            user-select: none;
+            opacity: 0.25;
+            animation: fallApart 9s infinite linear;
+            bottom: 100%;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+        }
+
+        /* main card: melancholic, love-torn glass effect */
+        .breakup-card {
+            position: relative;
+            z-index: 15;
+            background: rgba(25, 8, 15, 0.78);
+            backdrop-filter: blur(14px);
+            border-radius: 70px 30px 70px 30px;
+            max-width: 880px;
+            width: 100%;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(180, 70, 100, 0.4);
+            transition: all 0.3s ease;
+            animation: cardGlitch 6s infinite;
+        }
+
+        @keyframes cardGlitch {
+            0% {
+                border-color: rgba(200, 80, 120, 0.3);
+                box-shadow: 0 20px 35px rgba(0,0,0,0.5);
+            }
+            50% {
+                border-color: rgba(140, 40, 70, 0.7);
+                box-shadow: 0 20px 45px rgba(90, 20, 35, 0.6);
+            }
+            100% {
+                border-color: rgba(200, 80, 120, 0.3);
+            }
+        }
+
+        /* main text — khmer phrase with broken but hopeful love? sad but persistent */
+        .main-sad-text {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.4;
+            color: #f0c0ce;
+            text-shadow: 2px 2px 8px #2a0512, 0px 1px 3px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+            word-break: break-word;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffb7c5, #ff889f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            position: relative;
+            opacity: 0.95;
+        }
+
+        /* broken underline (cracked love) */
+        .broken-underline {
+            width: 180px;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #b14d6b, #b14d6b 12px, #5e2a3b 12px, #5e2a3b 24px);
+            border-radius: 2px;
+            margin: 20px auto 20px;
+            position: relative;
+        }
+
+        .broken-underline::after {
+            content: "💔";
+            position: absolute;
+            font-size: 18px;
+            top: -12px;
+            right: -15px;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 2px #24000a);
+        }
+
+        /* sad supportive message — longing & disappointment */
+        .sad-message {
+            font-size: 1.2rem;
+            color: #efbfcd;
+            background: rgba(45, 20, 30, 0.7);
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            margin-top: 10px;
+            border: 1px solid rgba(210, 120, 140, 0.5);
+            letter-spacing: 0.4px;
+            font-family: inherit;
+        }
+
+        .sad-message i {
+            font-style: normal;
+            display: inline-block;
+            animation: tearBlink 2s infinite;
+        }
+
+        /* icons represent broken love & fading memories */
+        .broken-hearts-row {
+            margin-top: 35px;
+            font-size: 28px;
+            letter-spacing: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            filter: grayscale(0.2);
+            opacity: 0.7;
+        }
+
+        .broken-hearts-row span {
+            transition: all 0.2s;
+            cursor: default;
+            filter: drop-shadow(0 0 2px #4a1e2e);
+            animation: sadShake 5s infinite alternate;
+        }
+
+        .broken-hearts-row span:nth-child(odd) {
+            animation-delay: 0.5s;
+        }
+
+        /* animations for sadness & breakup mood */
+        @keyframes fallApart {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(110vh) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes brokenPulse {
+            0% {
+                opacity: 0.08;
+                transform: rotate(-15deg) scale(0.95);
+            }
+            50% {
+                opacity: 0.2;
+                transform: rotate(-12deg) scale(1.05);
+            }
+            100% {
+                opacity: 0.08;
+                transform: rotate(-15deg) scale(0.95);
+            }
+        }
+
+        @keyframes wiltedFloat {
+            0% {
+                opacity: 0.1;
+                transform: translateY(0px) rotate(5deg);
+            }
+            100% {
+                opacity: 0.22;
+                transform: translateY(-30px) rotate(-8deg);
+            }
+        }
+
+        @keyframes sadShake {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(4px) rotate(3deg);
+            }
+        }
+
+        @keyframes tearBlink {
+            0% {
+                opacity: 1;
+                text-shadow: 0 0 0px #ff99bb;
+            }
+            100% {
+                opacity: 0.6;
+                text-shadow: 0 0 4px #b13b5c;
+            }
+        }
+
+        /* rain/sadness effect specific */
+        .crying-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .tear-drop {
+            position: absolute;
+            font-size: 20px;
+            animation: fallTear 8s linear infinite;
+            opacity: 0.4;
+            bottom: 100%;
+            color: #aac4ff;
+            filter: drop-shadow(0 0 1px #112244);
+        }
+
+        @keyframes fallTear {
+            0% {
+                transform: translateY(-20vh) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(120vh) translateX(25px);
+                opacity: 0;
+            }
+        }
+
+        /* additional sad, gloomy blur and love memory effect */
+        .memory-fade {
+            position: fixed;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(210, 150, 170, 0.5);
+            background: none;
+            z-index: 20;
+            font-style: italic;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        /* responsiveness and fine tuning */
+        @media (max-width: 620px) {
+            .breakup-card {
+                padding: 2rem 1.2rem;
+                border-radius: 50px 25px 50px 25px;
+            }
+            .sad-message {
+                font-size: 0.95rem;
+                padding: 6px 16px;
+            }
+            .broken-hearts-row {
+                font-size: 24px;
+                gap: 12px;
+            }
+        }
+
+        /* selection broken-heart style */
+        ::selection {
+            background: #702c44;
+            color: #ffc0d0;
+        }
+
+        /* subtle crack effect overlay */
+        .crack-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0,0,0,0.2), transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- background sad elements: floating broken hearts & tear drops (sad breakup atmosphere) -->
+<div class="sad-bg" id="sadBgContainer"></div>
+<div class="crying-bg" id="tearContainer"></div>
+<div class="crack-overlay"></div>
+
+<!-- main card with the khmer phrase "ខំ រៀន ណា សិស្ស ពូកែ" — breakup sad feeling but still exhortation -->
+<div class="breakup-card">
+    <div class="main-sad-text" lang="km">
+        ខំ រៀន ណា សិស្ស ពូកែ
+    </div>
+    <div class="broken-underline"></div>
+    <div class="sad-message">
+        💧 <i> កុំគេង​ យប់ពេក </i> 💧 <br>
+        ( Heart is breaking... but still cares, study hard, my brilliant student )
+    </div>
+    <div class="broken-hearts-row">
+        <span>💔</span> <span>🥀</span> <span>💧</span> <span>💔</span>  <span>💔</span>
+    </div>
+</div>
+
+<div class="memory-fade">
+    ✧ I hope you can success on your goal  ✧
+</div>
+
+<script>
+    (function createSadBreakupBackground() {
+        // container for falling broken hearts & sad symbols
+        const sadContainer = document.getElementById('sadBgContainer');
+        const tearContainer = document.getElementById('tearContainer');
+
+        const brokenSymbols = ['💔', '🥀', '💧', '🌧️', '💔', , '💔', '🥀', '💧', '💔', '💔', , '🥀'];
+        const tearSymbols = ['💧', '💧', '💧', '🌧️', '💧', '💧', '😢', '💧', '💧'];
+
+        // number of falling sad elements
+        const sadElementsCount = 45;
+        const tearElementsCount = 38;
+
+        // create falling broken hearts / dark symbols (sad breakup mood)
+        for (let i = 0; i < sadElementsCount; i++) {
+            const sadElem = document.createElement('div');
+            sadElem.classList.add('sad-element');
+            const randomSymbol = brokenSymbols[Math.floor(Math.random() * brokenSymbols.length)];
+            sadElem.textContent = randomSymbol;
+            // random horizontal position
+            sadElem.style.left = Math.random() * 100 + '%';
+            // random font size
+            const size = 18 + Math.floor(Math.random() * 32);
+            sadElem.style.fontSize = size + 'px';
+            // random animation duration (6s to 20s)
+            const duration = 7 + Math.random() * 14;
+            sadElem.style.animationDuration = duration + 's';
+            // random delay up to 12s
+            const delay = Math.random() * 15;
+            sadElem.style.animationDelay = delay + 's';
+            sadElem.style.opacity = 0.15 + Math.random() * 0.3;
+            sadElem.style.filter = 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))';
+            sadContainer.appendChild(sadElem);
+        }
+
+        // create tear drops for intense sad breakup & crying effect
+        for (let i = 0; i < tearElementsCount; i++) {
+            const tear = document.createElement('div');
+            tear.classList.add('tear-drop');
+            const tearIcon = tearSymbols[Math.floor(Math.random() * tearSymbols.length)];
+            tear.textContent = tearIcon;
+            tear.style.left = Math.random() * 100 + '%';
+            const sizeTear = 16 + Math.floor(Math.random() * 28);
+            tear.style.fontSize = sizeTear + 'px';
+            const durationTear = 6 + Math.random() * 12;
+            tear.style.animationDuration = durationTear + 's';
+            tear.style.animationDelay = Math.random() * 13 + 's';
+            tear.style.opacity = 0.25 + Math.random() * 0.35;
+            tearContainer.appendChild(tear);
+        }
+
+        // additional floating broken heart memory particle (more density)
+        const extraSad = document.createElement('div');
+        extraSad.style.position = 'fixed';
+        extraSad.style.bottom = '15%';
+        extraSad.style.left = '2%';
+        extraSad.style.fontSize = '40px';
+        extraSad.style.opacity = '0.2';
+        extraSad.style.pointerEvents = 'none';
+        extraSad.innerHTML = '💔💔';
+        extraSad.style.filter = 'blur(1px)';
+        extraSad.style.animation = 'brokenPulse 8s infinite';
+        document.body.appendChild(extraSad);
+
+        const rightBroken = document.createElement('div');
+        rightBroken.style.position = 'fixed';
+        rightBroken.style.top = '65%';
+        rightBroken.style.right = '1%';
+        rightBroken.style.fontSize = '55px';
+        rightBroken.style.opacity = '0.15';
+        rightBroken.style.pointerEvents = 'none';
+        rightBroken.innerHTML = '🥀💔';
+        rightBroken.style.animation = 'wiltedFloat 12s infinite';
+        document.body.appendChild(rightBroken);
+    })();
+
+    // sad hover effect: additional heartbreak crack when user interacts with card
+    const sadCard = document.querySelector('.breakup-card');
+    if (sadCard) {
+        sadCard.addEventListener('mouseenter', () => {
+            // create a tiny momentary broken heart around cursor
+            const brokenFly = document.createElement('div');
+            brokenFly.textContent = '💔';
+            brokenFly.style.position = 'fixed';
+            brokenFly.style.zIndex = '999';
+            brokenFly.style.fontSize = '34px';
+            brokenFly.style.pointerEvents = 'none';
+            brokenFly.style.opacity = '0.7';
+            brokenFly.style.filter = 'drop-shadow(0 0 2px crimson)';
+            brokenFly.style.transition = 'all 0.5s ease-out';
+            brokenFly.style.transform = 'scale(0.4)';
+            document.body.appendChild(brokenFly);
+            // get cursor approx (clientX/Y from event? we add on mousemove inside)
+            const updatePos = (e) => {
+                brokenFly.style.left = e.clientX - 20 + 'px';
+                brokenFly.style.top = e.clientY - 20 + 'px';
+            };
+            const onMove = (e) => {
+                updatePos(e);
+            };
+            sadCard.addEventListener('mousemove', onMove, { once: true });
+            setTimeout(() => {
+                brokenFly.style.transform = 'scale(1.2)';
+                brokenFly.style.opacity = '0';
+            }, 40);
+            setTimeout(() => {
+                if (brokenFly && brokenFly.remove) brokenFly.remove();
+                sadCard.removeEventListener('mousemove', onMove);
+            }, 550);
+        });
+    }
+
+    // click effect: breakup sigh (sad ripple)
+    document.body.addEventListener('click', function(e) {
+        const sadClick = document.createElement('div');
+        sadClick.innerHTML = '💔';
+        sadClick.style.position = 'fixed';
+        sadClick.style.left = e.clientX - 18 + 'px';
+        sadClick.style.top = e.clientY - 18 + 'px';
+        sadClick.style.fontSize = '38px';
+        sadClick.style.pointerEvents = 'none';
+        sadClick.style.zIndex = '10000';
+        sadClick.style.opacity = '0.8';
+        sadClick.style.filter = 'drop-shadow(0 0 5px #440018)';
+        sadClick.style.animation = 'fallApart 0.8s forwards';
+        sadClick.style.transform = 'rotate(15deg)';
+        document.body.appendChild(sadClick);
+        setTimeout(() => {
+            if (sadClick && sadClick.remove) sadClick.remove();
+        }, 800);
+    });
+
+    // additional small rain like sad background, text blinking sorrow
+    const sadMessageSpan = document.querySelector('.sad-message');
+    if (sadMessageSpan) {
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                sadMessageSpan.style.transition = 'opacity 0.2s';
+                sadMessageSpan.style.opacity = '0.85';
+                setTimeout(() => {
+                    if (sadMessageSpan) sadMessageSpan.style.opacity = '1';
+                }, 200);
+            }
+        }, 2500);
+    }
+
+    // Finally double check the background color has deep pinkish-black, love core but SAD
+    // ensure main text is the phrase: "ខំ រៀន ណា សិស្ស ពូកែ"
+    // extra poetic floating sad note
+    const sadPoem = document.createElement('div');
+    sadPoem.style.position = 'fixed';
+    sadPoem.style.bottom = '30px';
+    sadPoem.style.right = '20px';
+    sadPoem.style.fontSize = '12px';
+    sadPoem.style.color = '#986e7e';
+    sadPoem.style.fontFamily = 'monospace';
+    sadPoem.style.background = 'rgba(0,0,0,0.3)';
+    sadPoem.style.padding = '4px 12px';
+    sadPoem.style.borderRadius = '30px';
+    sadPoem.style.backdropFilter = 'blur(5px)';
+    sadPoem.style.zIndex = '30';
+    sadPoem.style.pointerEvents = 'none';
+    sadPoem.innerHTML = '💔 “VIZAS” 💔';
+    document.body.appendChild(sadPoem);
+</script>
+
+<!-- Extra style adjustments for the sad background & broken love theme -->
+<style>
+    @keyframes fadeBlur {
+        0% { opacity: 0.1; filter: blur(0px);}
+        100% { opacity: 0.25; filter: blur(2px);}
+    }
+    .sad-element, .tear-drop {
+        will-change: transform;
+        font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+    }
+    body {
+        background-attachment: fixed;
+    }
+    .breakup-card {
+        transition: transform 0.2s ease, border-color 0.2s;
+    }
+    .breakup-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(175, 70, 100, 0.7);
+        background: rgba(35, 12, 22, 0.85);
+    }
+    .main-sad-text {
+        transition: letter-spacing 0.2s;
+    }
+    .main-sad-text:hover {
+        letter-spacing: 1px;
+        text-shadow: 0 0 5px #ffafc2;
+    }
+    /* ensure tear drops not too intrusive */
+    .tear-drop {
+        pointer-events: none;
+    }
+    .sad-bg, .crying-bg {
+        pointer-events: none;
+    }
+    /* love is present but faded */
+    .broken-hearts-row span {
+        transition: all 0.2s;
+    }
+    .broken-hearts-row span:hover {
+        filter: drop-shadow(0 0 6px #ff597c);
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sad-element, .tear-drop, .broken-hearts-row span, body::before, body::after {
+            animation: none;
+            display: none;
+        }
+        .breakup-card {
+            animation: none;
+        }
+    }
+</style>
+</body>
+</html>
